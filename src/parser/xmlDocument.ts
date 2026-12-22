@@ -139,7 +139,7 @@ export class XMLDocumentImpl implements XMLDocument {
         nameStart: nameToken?.startOffset ?? 0,
         nameEnd: (nameToken?.endOffset ?? 0) + 1,
         valueStart: valueToken != null ? valueToken.startOffset + 1 : undefined,
-        valueEnd: valueToken != null ? valueToken.endOffset - 1 : undefined,
+        valueEnd: valueToken != null ? valueToken.endOffset : undefined,
       };
     });
   }

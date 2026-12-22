@@ -103,3 +103,14 @@ describe("findNodeAt on comments", () => {
     expect(comment.parent).toBe(body === "inside" ? doc.children[0] : doc);
   });
 });
+
+describe("attribute source ranges", () => {
+  it.each(['"abc"', "'x'", '""'])("slices the full unquoted value for %s", (quoted) => {
+    const xml = '<a name=' + quoted + '/>';
+    const doc = parseXMLDocument("file:///test.xml", xml);
+    const attr = doc.children[0].attributes[0];
+    expect(xml.slice(attr.nameStart, attr.nameEnd)).toBe("name");
+    expect(xml.slice(attr.valueStart, attr.valueEnd)).toBe(attr.value);
+    expect(attr.valueEnd).toBe(xml.lastIndexOf(quoted[0]));
+  });
+});
